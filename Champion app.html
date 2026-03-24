@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Champion — Marketing Skills OS</title>
+<meta name="description" content="28 expert marketing skills covering copy, SEO, conversion, growth and operations. Your personal marketing intelligence library.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230b0b0b'/><path d='M16 6 L20 13 L28 14 L22 20 L24 28 L16 24 L8 28 L10 20 L4 14 L12 13 Z' fill='%23e8c97e'/></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0b0b0b;
+  --surface: #141414;
+  --surface2: #1c1c1c;
+  --surface3: #242424;
+  --border: #272727;
+  --border2: #313131;
+  --text: #ede8df;
+  --text2: #b0aa9e;
+  --muted: #666;
+  --gold: #e8c97e;
+  --teal: #6ec9c0;
+  --rose: #c97e9a;
+  --blue: #7ea8c9;
+  --green: #8ec97e;
+  --orange: #c9987e;
+  --radius: 10px;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { background:var(--bg); color:var(--text); font-family:'DM Sans',sans-serif; font-size:14px; line-height:1.65; min-height:100vh; display:flex; flex-direction:column; }
+
+/* ── TOPBAR ── */
+.topbar { height:56px; background:var(--surface); border-bottom:1px solid var(--border); display:flex; align-items:center; padding:0 24px; gap:16px; position:sticky; top:0; z-index:100; }
+.logo { display:flex; align-items:center; gap:9px; text-decoration:none; }
+.logo-mark { width:28px; height:28px; background:var(--gold); border-radius:7px; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+.logo-mark svg { width:18px; height:18px; }
+.logo-name { font-family:'Syne',sans-serif; font-weight:800; font-size:16px; color:var(--text); letter-spacing:-0.3px; }
+.logo-name span { color:var(--gold); }
+.topbar-sep { width:1px; height:20px; background:var(--border2); }
+.topbar-meta { font-size:12px; color:var(--muted); }
+.topbar-right { margin-left:auto; display:flex; align-items:center; gap:10px; }
+.search-wrap { display:flex; align-items:center; gap:7px; background:var(--surface2); border:1px solid var(--border2); border-radius:7px; padding:5px 11px; transition:border-color 0.2s; }
+.search-wrap:focus-within { border-color:var(--gold); }
+.search-wrap input { background:none; border:none; outline:none; color:var(--text); font-family:'DM Sans',sans-serif; font-size:13px; width:180px; }
+.search-wrap input::placeholder { color:var(--muted); }
+.progress-pill { display:flex; align-items:center; gap:7px; background:var(--surface2); border:1px solid var(--border2); border-radius:20px; padding:5px 12px; font-size:12px; color:var(--text2); }
+.progress-pill strong { color:var(--gold); font-family:'Syne',sans-serif; font-size:13px; }
+.pip-bar { width:60px; height:3px; background:var(--border2); border-radius:2px; overflow:hidden; }
+.pip-fill { height:100%; background:var(--gold); border-radius:2px; transition:width 0.4s ease; width:0%; }
+.reset-btn { background:none; border:1px solid var(--border2); color:var(--muted); font-size:11px; font-family:'Syne',sans-serif; font-weight:600; padding:4px 10px; border-radius:5px; cursor:pointer; transition:all 0.15s; letter-spacing:0.3px; }
+.reset-btn:hover { border-color:var(--rose); color:var(--rose); }
+
+/* ── LAYOUT ── */
+.layout { display:flex; flex:1; min-height:0; }
+
+/* ── SIDEBAR ── */
+.sidebar { width:200px; flex-shrink:0; background:var(--surface); border-right:1px solid var(--border); padding:16px 0; position:sticky; top:56px; height:calc(100vh - 56px); overflow-y:auto; }
+.sidebar-label { font-size:10px; font-family:'Syne',sans-serif; font-weight:700; text-transform:uppercase; letter-spacing:0.8px; color:var(--muted); padding:8px 20px 4px; }
+.sidebar-section { padding:0 12px; margin-bottom:4px; }
+.nav-btn { display:flex; align-items:center; gap:8px; width:100%; padding:7px 8px; border-radius:6px; border:none; background:none; color:var(--text2); font-family:'DM Sans',sans-serif; font-size:13px; cursor:pointer; text-align:left; transition:all 0.15s; }
+.nav-btn:hover { background:var(--surface2); color:var(--text); }
+.nav-btn.active { background:var(--surface3); color:var(--text); }
+.nav-btn.active .nav-dot { opacity:1; }
+.nav-dot { width:6px; height:6px; border-radius:50%; flex-shrink:0; opacity:0.4; transition:opacity 0.15s; }
+.nav-count { margin-left:auto; font-size:11px; color:var(--muted); font-family:'Syne',sans-serif; }
+.sidebar-divider { height:1px; background:var(--border); margin:8px 12px; }
+.sidebar-tip { padding:0 20px 8px; font-size:12px; color:var(--muted); line-height:1.6; }
+
+/* ── MAIN ── */
+.main { flex:1; padding:24px; overflow-y:auto; min-width:0; }
+
+/* ── HERO ── */
+.hero-strip { background:linear-gradient(135deg,rgba(232,201,126,0.07) 0%,rgba(110,201,192,0.04) 100%); border:1px solid rgba(232,201,126,0.15); border-radius:var(--radius); padding:20px 24px; margin-bottom:20px; display:flex; align-items:center; gap:20px; flex-wrap:wrap; }
+.hero-text h2 { font-family:'Syne',sans-serif; font-size:18px; font-weight:800; color:var(--text); margin-bottom:4px; }
+.hero-text p { font-size:13px; color:var(--text2); max-width:520px; }
+.hero-stats { display:flex; gap:20px; margin-left:auto; flex-wrap:wrap; }
+.hero-stat { text-align:center; }
+.hero-stat-num { font-family:'Syne',sans-serif; font-size:22px; font-weight:800; color:var(--gold); line-height:1; }
+.hero-stat-label { font-size:11px; color:var(--muted); margin-top:2px; }
+
+/* ── USER BADGE ── */
+.user-banner { background:var(--surface2); border:1px solid var(--border2); border-radius:var(--radius); padding:12px 18px; margin-bottom:16px; display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+.user-banner-icon { font-size:18px; }
+.user-banner-text { font-size:13px; color:var(--text2); }
+.user-banner-text strong { color:var(--gold); }
+.user-banner-id { margin-left:auto; font-size:11px; color:var(--muted); font-family:'Syne',sans-serif; background:var(--surface3); padding:3px 8px; border-radius:4px; }
+
+/* ── SECTION ── */
+.section-header { display:flex; align-items:center; gap:10px; margin-bottom:14px; }
+.section-title { font-family:'Syne',sans-serif; font-size:13px; font-weight:700; text-transform:uppercase; letter-spacing:0.6px; color:var(--text2); white-space:nowrap; }
+.section-line { flex:1; height:1px; background:var(--border); }
+
+/* ── GRID ── */
+.skill-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:10px; margin-bottom:32px; }
+
+/* ── CARD ── */
+.skill-card { background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); cursor:pointer; transition:border-color 0.2s,transform 0.15s,box-shadow 0.2s; display:flex; flex-direction:column; overflow:hidden; }
+.skill-card:hover { border-color:var(--c,var(--gold)); transform:translateY(-1px); box-shadow:0 6px 20px rgba(0,0,0,0.35); }
+.skill-card.open { border-color:var(--c,var(--gold)); grid-column:span 2; box-shadow:0 8px 30px rgba(0,0,0,0.4); }
+.skill-card.explored .card-top { border-left:2px solid var(--c,var(--gold)); }
+.card-top { padding:14px 16px 12px; display:flex; align-items:flex-start; gap:12px; }
+.card-icon { width:34px; height:34px; border-radius:8px; background:var(--surface2); display:flex; align-items:center; justify-content:center; font-size:15px; flex-shrink:0; }
+.card-info { flex:1; min-width:0; }
+.card-name { font-family:'Syne',sans-serif; font-weight:700; font-size:13px; color:var(--text); margin-bottom:2px; }
+.card-tagline { font-size:12px; color:var(--muted); line-height:1.4; }
+.card-badge { font-size:10px; font-family:'Syne',sans-serif; font-weight:600; letter-spacing:0.4px; padding:2px 7px; border-radius:8px; white-space:nowrap; flex-shrink:0; border:1px solid; }
+.card-bottom { padding:8px 16px 12px; display:flex; align-items:center; justify-content:space-between; }
+.card-hint { font-size:11px; color:var(--muted); font-style:italic; }
+.card-arrow { font-size:13px; color:var(--muted); transition:transform 0.2s,color 0.2s; }
+.skill-card.open .card-arrow { transform:rotate(180deg); color:var(--c,var(--gold)); }
+
+/* ── DETAIL ── */
+.card-detail { display:none; padding:0 16px 16px; border-top:1px solid var(--border); padding-top:14px; margin-top:4px; }
+.skill-card.open .card-detail { display:block; }
+.detail-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+.detail-label { font-size:10px; font-family:'Syne',sans-serif; font-weight:700; text-transform:uppercase; letter-spacing:0.7px; color:var(--muted); margin-bottom:7px; }
+.detail-text { font-size:13px; color:var(--text2); line-height:1.6; }
+.tag-row { display:flex; flex-wrap:wrap; gap:5px; }
+.tag { font-size:11px; background:var(--surface2); border:1px solid var(--border2); border-radius:4px; padding:3px 8px; color:var(--text2); }
+.prompt-box { background:var(--surface2); border-left:3px solid var(--c,var(--gold)); border-radius:0 6px 6px 0; padding:10px 14px; font-size:13px; color:var(--text); font-style:italic; line-height:1.5; cursor:text; user-select:all; }
+.related-chips { display:flex; flex-wrap:wrap; gap:5px; }
+.related-chip { font-size:11px; padding:3px 9px; border-radius:4px; border:1px solid; cursor:pointer; transition:opacity 0.15s; background:none; font-family:'DM Sans',sans-serif; }
+.related-chip:hover { opacity:0.7; }
+.copy-btn { margin-top:8px; display:inline-flex; align-items:center; gap:5px; font-size:11px; font-family:'Syne',sans-serif; font-weight:600; color:var(--c,var(--gold)); background:none; border:1px solid var(--c,var(--gold)); border-radius:5px; padding:4px 10px; cursor:pointer; transition:background 0.15s; opacity:0.8; }
+.copy-btn:hover { background:rgba(255,255,255,0.05); opacity:1; }
+
+/* ── EMPTY ── */
+.empty-state { grid-column:1/-1; text-align:center; padding:48px; color:var(--muted); font-style:italic; }
+
+/* ── RESPONSIVE ── */
+@media(max-width:900px) { .sidebar{display:none;} .skill-card.open{grid-column:span 1;} .detail-grid{grid-template-columns:1fr;} }
+@media(max-width:600px) { .main{padding:16px;} .hero-stats{display:none;} .search-wrap input{width:120px;} .user-banner-id{display:none;} }
+
+::-webkit-scrollbar{width:5px;height:5px;}
+::-webkit-scrollbar-track{background:transparent;}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:3px;}
+::-webkit-scrollbar-thumb:hover{background:var(--muted);}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <a href="#" class="logo">
+    <div class="logo-mark">
+      <svg viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M9 2L11 6.5L16 7.3L12.5 10.7L13.4 15.5L9 13.1L4.6 15.5L5.5 10.7L2 7.3L7 6.5Z" fill="#0b0b0b" stroke="#0b0b0b" stroke-width="0.5"/>
+      </svg>
+    </div>
+    <span class="logo-name">Cham<span>pion</span></span>
+  </a>
+  <div class="topbar-sep"></div>
+  <span class="topbar-meta">Marketing Skills OS</span>
+  <div class="topbar-right">
+    <div class="search-wrap">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <input type="text" id="searchInput" placeholder="Search skills…">
+    </div>
+    <div class="progress-pill">
+      <strong id="progressText">0/28</strong>
+      <span>explored</span>
+      <div class="pip-bar"><div class="pip-fill" id="pipFill"></div></div>
+    </div>
+    <button class="reset-btn" onclick="resetProgress()" title="Reset your progress">Reset</button>
+  </div>
+</header>
+
+<div class="layout">
+  <nav class="sidebar">
+    <div class="sidebar-label">Filter</div>
+    <div class="sidebar-section">
+      <button class="nav-btn active" onclick="setFilter('all',this)">
+        <span class="nav-dot" style="background:#e8c97e"></span>All skills<span class="nav-count">28</span>
+      </button>
+    </div>
+    <div class="sidebar-divider"></div>
+    <div class="sidebar-label">By Category</div>
+    <div class="sidebar-section">
+      <button class="nav-btn" onclick="setFilter('foundation',this)">
+        <span class="nav-dot" style="background:#e8c97e"></span>Start Here<span class="nav-count">1</span>
+      </button>
+      <button class="nav-btn" onclick="setFilter('copy',this)">
+        <span class="nav-dot" style="background:#c97e9a"></span>Copy & Content<span class="nav-count">8</span>
+      </button>
+      <button class="nav-btn" onclick="setFilter('seo',this)">
+        <span class="nav-dot" style="background:#6ec9c0"></span>SEO<span class="nav-count">4</span>
+      </button>
+      <button class="nav-btn" onclick="setFilter('cro',this)">
+        <span class="nav-dot" style="background:#8ec97e"></span>Conversion (CRO)<span class="nav-count">7</span>
+      </button>
+      <button class="nav-btn" onclick="setFilter('growth',this)">
+        <span class="nav-dot" style="background:#7ea8c9"></span>Growth<span class="nav-count">5</span>
+      </button>
+      <button class="nav-btn" onclick="setFilter('ops',this)">
+        <span class="nav-dot" style="background:#c9987e"></span>Operations<span class="nav-count">7</span>
+      </button>
+    </div>
+    <div class="sidebar-divider"></div>
+    <div class="sidebar-label">Tip</div>
+    <p class="sidebar-tip">Start with <strong style="color:var(--gold)">product-marketing-context</strong> on every new project — it feeds all other skills automatically.</p>
+  </nav>
+
+  <main class="main" id="main">
+    <div class="hero-strip">
+      <div class="hero-text">
+        <h2>Your Marketing Skill Library</h2>
+        <p>28 expert skills covering every layer of marketing — copy, SEO, conversion, growth, and operations. Click any card to learn what it does and get a starter prompt.</p>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat"><div class="hero-stat-num">28</div><div class="hero-stat-label">Total skills</div></div>
+        <div class="hero-stat"><div class="hero-stat-num">6</div><div class="hero-stat-label">Categories</div></div>
+        <div class="hero-stat"><div class="hero-stat-num" id="exploredStat">0</div><div class="hero-stat-label">Explored</div></div>
+      </div>
+    </div>
+
+    <div class="user-banner" id="userBanner">
+      <span class="user-banner-icon">⭐</span>
+      <span class="user-banner-text">Your progress is saved <strong>privately in this browser</strong>. Anyone you share this link with starts fresh with their own clean slate.</span>
+      <span class="user-banner-id" id="userIdBadge"></span>
+    </div>
+
+    <div id="skillsContainer"></div>
+  </main>
+</div>
+
+<script>
+// ── STORAGE KEY ──
+// Each browser gets a unique session ID so progress is isolated per user
+const STORAGE_KEY = 'champion_explored_v1';
+
+function getExplored() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    return raw ? new Set(JSON.parse(raw)) : new Set();
+  } catch { return new Set(); }
+}
+
+function saveExplored(set) {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify([...set])); } catch {}
+}
+
+function getUserId() {
+  try {
+    let id = localStorage.getItem('champion_uid');
+    if (!id) {
+      id = 'U-' + Math.random().toString(36).substr(2, 6).toUpperCase();
+      localStorage.setItem('champion_uid', id);
+    }
+    return id;
+  } catch { return 'U-GUEST'; }
+}
+
+// ── STATE ──
+let explored = getExplored();
+let currentFilter = 'all';
+let currentSearch = '';
+
+// ── SKILLS DATA ──
+const skills = [
+  {
+    id:"product-marketing-context", name:"Product Marketing Context", icon:"🗂️", cat:"foundation", color:"#e8c97e",
+    tagline:"Set up your marketing foundation — use this first on every project",
+    description:"Creates a shared context document capturing your product description, target audience, ICP, positioning, competitors, and brand voice. Every other skill references this file automatically, so you never repeat yourself across tasks. Supports auto-drafting from an existing codebase or website, or building from scratch through guided questions. Outputs a .agents/product-marketing-context.md file that all 27 other skills read before starting.",
+    useWhen:["Starting any new project","Other skills keep asking the same setup questions","Want consistent messaging across all outputs","Defining ICP and positioning for the first time","Setting up brand voice guidelines"],
+    prompt:"Help me create a product marketing context document for [your product/service name]. I'll describe what it does, who it's for, and what makes it different.",
+    related:["copywriting","launch-strategy","content-strategy","cold-email"]
+  },
+  {
+    id:"copywriting", name:"Copywriting", icon:"✍️", cat:"copy", color:"#c97e9a",
+    tagline:"Write persuasive marketing copy for any web page",
+    description:"Writes conversion-focused copy for homepages, landing pages, pricing pages, feature pages, and about pages. Follows a structured framework: value proposition → headline → subheadline → social proof → problem/pain → solution/benefits → objection handling → final CTA. Produces annotated copy explaining each decision, plus 2–3 headline and CTA alternatives. Principles: clarity over cleverness, benefits over features, specificity over vagueness, customer language over company language.",
+    useWhen:["Building or launching a website","Writing hero section or above-the-fold copy","Need a tagline, value prop, or subheadline","Page is getting traffic but not converting","Describing your product to a new audience"],
+    prompt:"Write homepage copy for [product/service]. The audience is [who], they want to [goal], and the primary CTA is [action]. Tone should be [casual/professional/bold].",
+    related:["copy-editing","page-cro","launch-strategy","email-sequence"]
+  },
+  {
+    id:"copy-editing", name:"Copy Editing", icon:"🖊️", cat:"copy", color:"#c97e9a",
+    tagline:"Polish and sharpen copy you already have",
+    description:"Improves existing copy using the Seven Sweeps Framework — seven sequential editing passes each focused on one dimension: Clarity → Voice & Tone → Benefits → Specificity → CTA strength → SEO signals → Final polish. Cuts jargon, removes passive voice, eliminates marketing buzzwords, strengthens verbs, and sharpens every CTA. Preserves the author's core message and voice while making every line earn its place.",
+    useWhen:["Have a draft that needs polishing","Copy feels wordy, vague, or generic","Messaging sounds like corporate marketing-speak","After using the copywriting skill","Before publishing any page, ad, or email"],
+    prompt:"Edit and improve this copy — [paste your copy here]. The tone should be [tone] and the goal is to [conversion goal]. Please use the Seven Sweeps method.",
+    related:["copywriting","page-cro"]
+  },
+  {
+    id:"ad-creative", name:"Ad Creative", icon:"🎯", cat:"copy", color:"#c97e9a",
+    tagline:"Generate high-performing ad copy at scale",
+    description:"Creates and iterates ad creative across Google, Meta, LinkedIn, TikTok, and Twitter/X — headlines, descriptions, primary text, and full ad sets. Two modes: generate-from-scratch (builds a complete creative set from product context) and iterate-from-performance (analyses winning patterns from live ad data and generates new variations building on them). Output is format-validated against each platform's character limits and best practices.",
+    useWhen:["Running or planning paid ads on any platform","Need 5–20 headline variations for testing","Current ads have plateaued in performance","Launching a product or offer through paid channels","Writing RSA headlines for Google or primary text for Meta"],
+    prompt:"Write [number] ad variations for [platform] promoting [product/offer]. The audience is [who], the goal is [clicks/leads/purchases], and the tone is [tone].",
+    related:["paid-ads","ab-test-setup","copywriting"]
+  },
+  {
+    id:"email-sequence", name:"Email Sequence", icon:"📧", cat:"copy", color:"#c97e9a",
+    tagline:"Design automated email flows that nurture leads and convert",
+    description:"Creates multi-email automated sequences — welcome/onboarding, lead nurture drips, re-engagement, post-purchase, event-triggered, and full sales sequences. Each email has one job, one CTA, and a clear next step. Sequences are designed with value-before-ask progression, behavioural triggers, and segmentation logic. Outputs include subject lines, preview text, body copy, and send-timing guidance for each email in the flow.",
+    useWhen:["Building a welcome series after signup or download","Nurturing leads who aren't ready to buy yet","Re-engaging inactive subscribers","Following up after a demo, trial, or content download","Creating a post-purchase education or upsell flow"],
+    prompt:"Create a [number]-email [type: welcome/nurture/re-engagement/post-purchase] sequence for [product]. The subscriber just [trigger action] and the goal is to get them to [next conversion action].",
+    related:["cold-email","lead-magnets","onboarding-cro","churn-prevention"]
+  },
+  {
+    id:"cold-email", name:"Cold Email", icon:"📨", cat:"copy", color:"#c97e9a",
+    tagline:"Write B2B outreach that gets replies, not ignored",
+    description:"Crafts cold emails that read like they came from a sharp, thoughtful person — not a template. Uses a 4-level personalisation system (industry → company → role → individual signal) to connect observation to value. Covers subject lines, opening lines, body copy, CTAs, and multi-touch follow-up sequences. Calibrates tone by seniority level: C-suite (brief and strategic), VP (outcome-focused), IC (specific and tactical). One ask, low friction, interest-based CTAs.",
+    useWhen:["Reaching out to potential clients, partners, or investors","Outbound prospecting for B2B leads","Nobody's replying to current outreach","Building a multi-touch follow-up sequence","Sales development (SDR) outreach at scale"],
+    prompt:"Write a cold email to [role/title] at [company type]. I want them to [desired outcome: reply/book a call/check something out]. My value prop is [what you offer] and my proof point is [result or credibility signal].",
+    related:["email-sequence","sales-enablement","revops"]
+  },
+  {
+    id:"social-content", name:"Social Content", icon:"📱", cat:"copy", color:"#c97e9a",
+    tagline:"Create platform-specific content that builds a real audience",
+    description:"Creates engaging posts tailored to LinkedIn, Twitter/X, Instagram, TikTok, and Facebook — each platform's format, algorithm, and audience expectations. Builds content strategy around 3–5 pillars aligned to business goals. Covers LinkedIn carousels, Twitter/X threads, Instagram reels captions, TikTok scripts, and short-form hooks. Helps create monthly content calendars, repurpose long-form content across platforms, and develop a consistent posting cadence that compounds over time.",
+    useWhen:["Building or growing a social media presence","Promoting a launch, event, or product","Need a content calendar for a month or quarter","Repurposing a blog post, case study, or video","Growing a personal brand as a founder or creator"],
+    prompt:"Create [number] [platform] posts for [brand/product]. The audience is [who], the goal is [awareness/leads/engagement], and the tone is [casual/professional/bold].",
+    related:["content-strategy","ad-creative","launch-strategy"]
+  },
+  {
+    id:"content-strategy", name:"Content Strategy", icon:"📋", cat:"copy", color:"#c97e9a",
+    tagline:"Plan what to create, for whom, and why — before writing a word",
+    description:"Develops a full content strategy: topic clusters, content pillars, editorial calendar, keyword targeting, and distribution channels. Differentiates searchable content (capturing existing demand) from shareable content (creating demand). Uses customer research — support tickets, sales objections, community questions — to surface topics with real pull. Produces a prioritised content roadmap with formats mapped to each stage of the buyer journey.",
+    useWhen:["Don't know what to write or publish","Blog exists but isn't driving traffic or leads","Building a content marketing function from scratch","Mapping content to funnel stages and buyer awareness","Need an editorial calendar for the next quarter"],
+    prompt:"Build a content strategy for [product/brand]. The audience is [who], our goal is [traffic/leads/authority], and we can publish [frequency]. Current content state: [none/some/a lot].",
+    related:["seo-audit","social-content","copywriting","programmatic-seo"]
+  },
+  // ── SEO ──
+  {
+    id:"seo-audit", name:"SEO Audit", icon:"🔍", cat:"seo", color:"#6ec9c0",
+    tagline:"Diagnose exactly why your site isn't ranking",
+    description:"Audits website SEO across four tiers in priority order: crawlability & indexation → technical foundations → on-page optimisation → content quality & authority. Checks robots.txt, sitemap, canonical tags, page speed, Core Web Vitals, meta tags, header structure, internal linking, and content quality signals. Note: JS-injected schema markup cannot be detected via static HTML fetch — use Google's Rich Results Test for schema checks. Outputs a prioritised fix list with impact estimates.",
+    useWhen:["Site not appearing in Google for target keywords","Traffic dropped after a Google algorithm update","Launching or migrating a website","Site has never had an SEO review","Diagnosing crawl errors, indexing gaps, or ranking drops"],
+    prompt:"Audit the SEO for [URL or website description]. The main keywords we want to rank for are [keywords] and the primary goal is [leads/traffic/sales]. Known issues include [any issues you're aware of].",
+    related:["ai-seo","schema-markup","content-strategy","programmatic-seo"]
+  },
+  {
+    id:"ai-seo", name:"AI SEO", icon:"🤖", cat:"seo", color:"#6ec9c0",
+    tagline:"Get your content cited by ChatGPT, Perplexity, and Google AI Overviews",
+    description:"Optimises content to be discovered, extracted, and cited by AI-powered search — Google AI Overviews, ChatGPT Search, Perplexity, Gemini, and Copilot. Key insight: AI SEO gets you cited, not just ranked — AI systems select sources based on content structure, entity authority, and answer-readiness regardless of exact rank position. Covers LLMO (Large Language Model Optimisation), Answer Engine Optimisation (AEO), Generative Engine Optimisation (GEO), and entity-based authority building.",
+    useWhen:["Want to appear in AI-generated answers on ChatGPT or Perplexity","Competitors are being cited in AI answers but you aren't","Preparing for zero-click search trends","Content ranks in Google but has no AI visibility","Building authority on a specific topic or category"],
+    prompt:"Help me optimise content for AI search for [brand/product]. The key queries I want to appear in are [queries], and my domain/current content situation is [describe]. Main competitors being cited: [names].",
+    related:["seo-audit","schema-markup","content-strategy"]
+  },
+  {
+    id:"programmatic-seo", name:"Programmatic SEO", icon:"📊", cat:"seo", color:"#6ec9c0",
+    tagline:"Build hundreds of SEO-optimised pages from templates and data",
+    description:"Designs programmatic SEO strategies for creating many similar pages at scale — location pages, integration pages, comparison pages, and directory listings. Dataset hierarchy: proprietary data → product-derived → user-generated → licensed → public (weakest). URL structure rule: subfolders consolidate domain authority, subdomains split it. Covers template design with genuine unique value per page, thin-content avoidance, and tool stack guidance (Airtable, Webflow, Notion, Gatsby).",
+    useWhen:["Want to target [keyword] + [city/category/integration] combinations at scale","Building a directory, comparison site, or tool library","Have a dataset that could power hundreds of useful pages","SaaS wanting an integration or use-case page for every relevant tool","Local business needing city or region-specific pages"],
+    prompt:"Help me build a programmatic SEO strategy for [product/site]. I want to target [keyword pattern] across [variable: cities/integrations/categories]. Data available: [what you have]. Goal: [leads/traffic/authority].",
+    related:["seo-audit","content-strategy","site-architecture"]
+  },
+  {
+    id:"schema-markup", name:"Schema Markup", icon:"🏷️", cat:"seo", color:"#6ec9c0",
+    tagline:"Add structured data so Google shows rich results for your pages",
+    description:"Implements JSON-LD schema.org markup to unlock rich results in Google Search — FAQ dropdowns, star ratings, event listings, product prices, breadcrumbs, and knowledge panels. Covers all common types: Organization, WebSite, Article, Product, SoftwareApplication, FAQPage, Event, Review, BreadcrumbList, HowTo, and VideoObject. Output is ready-to-paste JSON-LD with validation steps using Google's Rich Results Test. Google recommends JSON-LD in the head or end of body.",
+    useWhen:["Want FAQ dropdowns showing under your search results","Running an event and want Google event card listings","Product page missing star ratings or prices in the SERP","Improving your brand knowledge panel","Implementing any structured data for the first time"],
+    prompt:"Write the JSON-LD schema markup for [page type] at [URL or description]. The goal is to appear in [FAQ schema/event listing/product rich result/breadcrumbs].",
+    related:["seo-audit","ai-seo"]
+  },
+  // ── CRO ──
+  {
+    id:"page-cro", name:"Page CRO", icon:"📈", cat:"cro", color:"#8ec97e",
+    tagline:"Systematically fix why your pages aren't converting visitors",
+    description:"Analyses any marketing page against a structured CRO framework in priority order: value proposition clarity → headline effectiveness → CTA placement and copy → social proof signals → friction points → mobile experience → trust signals. Gives specific, actionable recommendations — not generic advice. Works from a URL, screenshot, or pasted copy. Covers homepages, landing pages, pricing pages, feature pages, and blog-to-conversion paths.",
+    useWhen:["Page gets traffic but very few signups or purchases","Not sure what to change first to improve conversions","Bounce rate is high and people aren't scrolling","Running ads to a page that just isn't working","Want a pre-launch review before going live"],
+    prompt:"Review and give me CRO recommendations for [URL or page description]. The primary conversion goal is [signup/purchase/demo request], current conversion rate is [% if known], and traffic comes from [source].",
+    related:["copywriting","signup-flow-cro","form-cro","ab-test-setup"]
+  },
+  {
+    id:"signup-flow-cro", name:"Signup Flow CRO", icon:"📝", cat:"cro", color:"#8ec97e",
+    tagline:"Reduce friction and drop-off in your registration process",
+    description:"Optimises signup, account creation, and free trial activation flows. Core principle: show value before asking for commitment — can they experience the product before creating an account? Covers field reduction and progressive profiling (defer non-essential fields), social login, multi-step vs. single-step design, error message clarity, progress indicators, and post-signup redirect logic. Works for both B2B and B2C, self-serve and waitlist-gated models.",
+    useWhen:["People start signup but don't finish it","Too many required fields slow down registration","Free trial activation rate is below expectations","Waitlist signups aren't converting to trial starts","Building a new registration or onboarding flow"],
+    prompt:"Optimise our signup flow for [product]. Currently we have [number] steps and require these fields: [list]. Drop-off rate is [%] and we think the biggest friction point is [observation or guess].",
+    related:["form-cro","onboarding-cro","page-cro"]
+  },
+  {
+    id:"form-cro", name:"Form CRO", icon:"📄", cat:"cro", color:"#8ec97e",
+    tagline:"Get more completions from any lead or contact form",
+    description:"Optimises non-signup forms — lead capture, contact, demo request, application, quote request, and checkout forms. Rule: every field has a cost (each field reduces completion 10–25%). Covers field reduction, smart sequencing (qualifying questions last), smart defaults, inline validation, microcopy, and social proof above the fold. Also covers multi-step form strategy for complex applications where fewer steps would hurt lead quality.",
+    useWhen:["Lead form completions are lower than expected","Demo or contact form is rarely submitted","Form has 7+ fields but all seem necessary","Application form has high abandonment mid-way","Checkout form losing customers before purchase"],
+    prompt:"Optimise this form for [goal]. Fields are: [list all fields]. Current completion rate is [% if known]. We think people abandon at [point in the form].",
+    related:["signup-flow-cro","popup-cro","page-cro"]
+  },
+  {
+    id:"popup-cro", name:"Popup CRO", icon:"🪟", cat:"cro", color:"#8ec97e",
+    tagline:"Build popups and overlays that convert without damaging UX",
+    description:"Creates and optimises exit-intent popups, email capture overlays, announcement banners, slide-ins, sticky bars, and notification modals. Timing framework: scroll-depth triggers (40–60%) outperform time-on-page for most sites. Covers headline formulas, offer clarity, dismiss friction (easy close = better brand experience = more return visits), and mobile popup best practices. Output includes copy, trigger logic, and tool-specific setup notes for Klaviyo, Mailchimp, ConvertBox, and Sumo.",
+    useWhen:["Want to capture emails from organic site traffic","Exit-intent strategy to recover abandoning visitors","Announcement bar for a promotion or product launch","Email list growth is low despite decent traffic","Gating a lead magnet or downloadable resource"],
+    prompt:"Create a [popup type: exit-intent/scroll/timed] popup for [product/site]. Goal is [email capture/lead magnet delivery/announcement], the offer is [what they get], and the audience is [new visitors/returning/all].",
+    related:["form-cro","page-cro","lead-magnets"]
+  },
+  {
+    id:"onboarding-cro", name:"Onboarding CRO", icon:"🚪", cat:"cro", color:"#8ec97e",
+    tagline:"Get new users to their aha moment as fast as possible",
+    description:"Optimises post-signup user activation and first-run experience. Framework: define the aha moment → map the current path → remove every step between signup and value. Covers empty state design, onboarding checklists with progress gamification, tooltip sequencing, contextual in-app prompts, and progressive disclosure (hide complexity until needed). Key activation metrics: % reaching aha moment, median time-to-activation, activation by cohort and acquisition source.",
+    useWhen:["Users sign up but don't return after the first session","Product activation rate is below 30–40%","Product is powerful but new users feel lost or overwhelmed","Long setup required before users experience any value","Designing the first-run experience for a new product"],
+    prompt:"Help me optimise onboarding for [product]. The aha moment is [key action or insight]. Currently users [current flow], and the main drop-off happens [at what point]. Activation rate is [% if known].",
+    related:["signup-flow-cro","email-sequence","churn-prevention"]
+  },
+  {
+    id:"paywall-upgrade-cro", name:"Paywall Upgrade CRO", icon:"💳", cat:"cro", color:"#8ec97e",
+    tagline:"Convert free users to paid at exactly the right in-app moment",
+    description:"Optimises in-app paywalls, upgrade modals, feature-gate screens, and trial expiration flows. Timing principle: upgrade prompts must come after the aha moment, not before — users need to have experienced value before they'll pay for more of it. Covers feature-gate design (show what's locked AND why it matters), usage-limit triggers, trial expiration screens with urgency and anchoring, and plan selection guidance to reduce decision anxiety.",
+    useWhen:["Freemium users aren't converting to paid plans","Trial-to-paid conversion rate is below industry benchmark","Users hit usage limits but don't upgrade","Feature gate screens aren't motivating upgrade action","Designing or redesigning a freemium tier's paywall system"],
+    prompt:"Design a paywall upgrade flow for [product]. The trigger is [feature gate/usage limit/trial expiry], current conversion rate is [%], and the upgrade unlocks [what value]. Audience is [B2B/B2C, self-serve/sales-led].",
+    related:["pricing-strategy","page-cro","email-sequence"]
+  },
+  {
+    id:"ab-test-setup", name:"A/B Test Setup", icon:"🧪", cat:"cro", color:"#8ec97e",
+    tagline:"Design experiments that produce statistically valid, actionable results",
+    description:"Plans A/B and multivariate tests with proper statistical rigour. Hypothesis framework: 'Because [observation], we believe [change] will cause [outcome] for [audience]. We'll know when [metric].' Covers sample size calculation (minimum detectable effect × baseline rate × traffic volume), test duration, traffic splits, guardrail metrics (prevent tests from accidentally damaging other KPIs), and post-test result interpretation. Outputs a complete test design doc.",
+    useWhen:["Deciding between two versions of a page, email, or ad","Unsure if current test sample size is large enough","Interpreting test results that seem inconclusive or borderline","Planning a full experimentation roadmap","Testing headlines, CTAs, pricing, or onboarding flows"],
+    prompt:"Help me set up an A/B test for [what you're testing]. Hypothesis: [change] will improve [metric]. Current baseline conversion rate is [%] and monthly traffic to this page/list is [number].",
+    related:["page-cro","analytics-tracking","ad-creative"]
+  },
+  // ── GROWTH ──
+  {
+    id:"launch-strategy", name:"Launch Strategy", icon:"🚀", cat:"growth", color:"#7ea8c9",
+    tagline:"Build launch momentum across owned, rented, and borrowed channels",
+    description:"Creates launch plans using the ORB Framework — Owned (email list, blog, community), Rented (social media, Product Hunt, directories), Borrowed (press, influencers, co-marketing). Best companies don't launch once — they launch again and again with every feature and update. Covers pre-launch waitlist strategy, early-access programmes, announcement sequencing, day-of execution, and post-launch amplification. Output: week-by-week execution plan with channel-specific actions.",
+    useWhen:["Launching a new product, feature, service, or event","Going live on Product Hunt, AppSumo, or similar platforms","Building pre-launch buzz and a waitlist","Announcing a major update or rebrand to existing users","Planning a campaign kickoff across multiple channels"],
+    prompt:"Build a launch strategy for [product/feature/event]. Launch date is [date], target audience is [who], available channels are [list], and the main goal is [signups/sales/awareness/press coverage].",
+    related:["social-content","email-sequence","marketing-ideas","copywriting"]
+  },
+  {
+    id:"marketing-ideas", name:"Marketing Ideas", icon:"💡", cat:"growth", color:"#7ea8c9",
+    tagline:"139 proven tactics — find what fits your stage and resources",
+    description:"A library of 139 marketing tactics across 17 categories: Content & SEO, Competitor, Free Tools, Paid Ads, Social & Community, Email, Partnerships, Events, PR & Media, Launches, Product-Led Growth, Content Formats, Unconventional, Platforms, International, Developer Marketing, and Audience-Specific. Recommends the 3–5 most relevant ideas based on product, audience, stage, and resources. Provides implementation guidance for selected tactics.",
+    useWhen:["Stuck and don't know what marketing to try next","Need inspiration after current channels have plateaued","Just launched and building the first growth plan","Budget is limited and need the highest-ROI ideas first","Creating a marketing roadmap for the next quarter"],
+    prompt:"Give me marketing ideas for [product]. Stage: [pre-launch/early/growth/scale]. Audience: [who]. Budget: [range]. Team: [solo/small team/larger]. What's been tried already: [channels used so far].",
+    related:["launch-strategy","content-strategy","social-content","paid-ads"]
+  },
+  {
+    id:"lead-magnets", name:"Lead Magnets", icon:"🧲", cat:"growth", color:"#7ea8c9",
+    tagline:"Create irresistible free resources that attract and capture qualified leads",
+    description:"Plans lead magnets that capture emails, generate qualified leads, and create a natural path toward product adoption. Framework: solve one specific problem → match the buyer's journey stage → high perceived value with low time investment → create a gap your product naturally fills. Format guide with conversion benchmarks: checklists (fastest to create), templates (highest perceived value for B2B), email courses (best for nurturing), and ebooks (good for authority but low completion rate).",
+    useWhen:["Want to grow an email list from scratch or faster","Gating valuable content behind an opt-in form","Converting blog or social traffic into leads","Building a B2B lead gen funnel","Creating content upgrades for high-traffic articles"],
+    prompt:"Help me plan a lead magnet for [product/brand]. The audience is [who], they're at [awareness/consideration/decision] stage, interested in [topic]. Content capacity: [simple one-page/medium guide/full ebook]. Goal: [list growth/qualified leads/product education].",
+    related:["email-sequence","popup-cro","free-tool-strategy","copywriting"]
+  },
+  {
+    id:"referral-program", name:"Referral Program", icon:"🔗", cat:"growth", color:"#7ea8c9",
+    tagline:"Turn existing customers and partners into a scalable growth engine",
+    description:"Designs referral and affiliate programmes covering incentive structure (double-sided rewards consistently outperform one-sided), mechanics, tracking, anti-fraud, and launch messaging. Customer referral programmes (existing users → their network: high trust, lower volume) vs. affiliate programmes (content creators/influencers → their audience: scalable reach, commission-based). Tool stack: Rewardful, PartnerStack, Mention Me, Tolt, Tapfiliate.",
+    useWhen:["Customers love the product but aren't referring others systematically","Want to incentivise word-of-mouth with a formal programme","Building an affiliate channel for bloggers or content creators","LTV is high enough to share acquisition cost","Launching a partner, ambassador, or reseller programme"],
+    prompt:"Design a referral programme for [product]. Customer LTV is [amount], current CAC from paid channels is [amount]. Is the product naturally shareable? [yes/no/somewhat]. B2B or B2C: [answer]. Incentive budget per referral: [range].",
+    related:["launch-strategy","email-sequence","churn-prevention"]
+  },
+  {
+    id:"free-tool-strategy", name:"Free Tool Strategy", icon:"🛠️", cat:"growth", color:"#7ea8c9",
+    tagline:"Build a free tool that generates leads, earns links, and drives brand awareness",
+    description:"Plans engineering-as-marketing tools — calculators, generators, analyzers, graders, and interactive playgrounds — that solve a genuine problem for your audience while creating a natural path to your paid product. Evaluation framework: real problem → adjacent to core product → earns organic links → captures leads → build cost justified by expected lead value. Tool type guide: calculators (decisions + numbers), generators (create something fast), analyzers (evaluate existing work), testers (check if something works).",
+    useWhen:["Want a high-leverage content and lead gen asset that earns links","Alternative to gated ebooks that's more interactive","Have technical capacity to build something genuinely useful","Want to demonstrate product value before signup","Need an SEO asset targeting high-volume informational queries"],
+    prompt:"Help me plan a free tool for [product/brand]. My audience struggles with [problem], and my product solves [related solution]. Technical build capacity: [basic/medium/advanced]. Goal: [leads/links/brand awareness/product education].",
+    related:["lead-magnets","seo-audit","content-strategy","copywriting"]
+  },
+  // ── OPS ──
+  {
+    id:"paid-ads", name:"Paid Ads", icon:"💰", cat:"ops", color:"#c9987e",
+    tagline:"Plan, launch, and optimise paid campaigns that drive real results",
+    description:"Covers paid media strategy across Google Ads, Meta (Facebook/Instagram), LinkedIn, Twitter/X, and TikTok — campaign structure, audience targeting, bidding strategy, budget allocation, and optimisation playbooks. Platform selection: Google for high-intent search, Meta for demand generation, LinkedIn for B2B job-title targeting, TikTok for younger audiences. Includes account structure best practices, landing page message-match, and ROAS/CPA goal-setting frameworks.",
+    useWhen:["Launching a first paid campaign on any platform","ROAS or CPA isn't hitting target","Scaling a campaign that's already working","Deciding which ad platform to invest in first","Setting up retargeting for site visitors who didn't convert"],
+    prompt:"Build a paid ads strategy for [product]. Platform preference: [or 'help me choose']. Monthly budget: [amount]. Target CPA or ROAS: [goal]. The offer being promoted: [what]. Landing page: [URL or description].",
+    related:["ad-creative","page-cro","analytics-tracking"]
+  },
+  {
+    id:"analytics-tracking", name:"Analytics Tracking", icon:"📉", cat:"ops", color:"#c9987e",
+    tagline:"Set up measurement that actually informs marketing decisions",
+    description:"Implements analytics tracking plans starting with the question: what decisions will this data inform? Works backwards to define events, properties, and naming conventions. Covers GA4 event setup, Google Tag Manager, Mixpanel, Segment, Amplitude, conversion tracking, UTM parameter strategy, attribution models, and funnel reporting. Output: complete tracking plan with event name, trigger condition, properties, and tool-specific implementation notes.",
+    useWhen:["Setting up GA4 from scratch or migrating from Universal Analytics","Conversion tracking isn't firing or reporting correctly","Building a UTM tagging system for all campaigns","Multiple analytics tools reporting conflicting numbers","Need to visualise a full funnel from first touch to conversion"],
+    prompt:"Help me set up analytics tracking for [product/site]. Decisions I need data for: [list]. Tools in use: [GA4/GTM/Mixpanel/other]. Main conversions to track: [events]. Privacy/compliance constraints: [GDPR/none/other].",
+    related:["ab-test-setup","paid-ads","seo-audit"]
+  },
+  {
+    id:"revops", name:"RevOps", icon:"⚙️", cat:"ops", color:"#c9987e",
+    tagline:"Connect marketing, sales, and revenue into one unified system",
+    description:"Designs revenue operations systems — lead lifecycle stages (Subscriber → Lead → MQL → SQL → Opportunity → Customer → Evangelist), scoring models, routing rules, CRM automation, and marketing-to-sales SLAs. Covers single-source-of-truth CRM design, data hygiene, pipeline stage definitions, and conversion rate benchmarks between stages. Includes automation playbooks for HubSpot, Salesforce, and Attio for PLG, sales-led, and hybrid GTM motions.",
+    useWhen:["Leads aren't getting picked up by sales quickly enough","Marketing and sales disagree on what counts as a qualified lead","Building a lead scoring model from scratch","CRM data is messy and untrustworthy","Revenue team is scaling and needs defined handoff processes"],
+    prompt:"Help me design a RevOps system for [product]. GTM motion: [PLG/sales-led/hybrid]. ACV: [amount]. Sales cycle: [length]. Current stack: [CRM + tools]. Main problem to solve: [lead handoff/scoring/routing/data quality].",
+    related:["sales-enablement","analytics-tracking","email-sequence","cold-email"]
+  },
+  {
+    id:"sales-enablement", name:"Sales Enablement", icon:"💼", cat:"ops", color:"#c9987e",
+    tagline:"Create sales assets that reps actually use and trust",
+    description:"Creates B2B sales collateral for real selling situations: pitch decks (10–12 slide framework: problem → insight → solution → proof → commercial), one-pagers (leave-behinds, battle cards), objection handling libraries with response scripts, demo scripts, and full sales playbooks. Core rule: involve reps in creation — if reps rewrite your deck before sending it, you wrote the wrong deck. Every claim ties to revenue, efficiency, or risk reduction.",
+    useWhen:["Sales team needs a pitch deck or sponsor/investor one-pager","Reps handle objections inconsistently or poorly","Building a demo script for a new product or persona","Need a proposal template for larger or enterprise deals","Marketing wants to arm sales with competitive intelligence"],
+    prompt:"Create a [asset: pitch deck/one-pager/objection guide/demo script] for [product]. Target persona: [role/title]. Deal size: [range]. Key differentiator vs [competitor/alternative]: [what]. Stage in sales process: [awareness/evaluation/decision].",
+    related:["copywriting","competitor-alternatives","cold-email","revops"]
+  },
+  {
+    id:"pricing-strategy", name:"Pricing Strategy", icon:"🏷️", cat:"ops", color:"#c9987e",
+    tagline:"Design pricing that captures value, drives growth, and converts",
+    description:"Covers the three pricing axes: packaging (what's in each tier), pricing metric (per user/per usage/flat fee), and price point (the actual amounts). Frameworks: value-based pricing, Van Westendorp Price Sensitivity Meter, conjoint analysis, competitive benchmarking, and freemium vs. free trial decision trees. Also covers annual vs. monthly billing uplift, usage-based pricing models, enterprise custom pricing, and communicating price increases to existing customers.",
+    useWhen:["Setting prices for a new product or tier for the first time","Switching pricing model (e.g. flat fee to usage-based)","Launching a freemium tier or adjusting free trial length","Preparing a price increase for existing customers","Designing sponsorship packages or event ticket tiers"],
+    prompt:"Help me design pricing for [product]. Type: [SaaS/service/event/physical product]. Primary value delivered: [outcome]. Competitors charge: [range]. Target customer: [ICP]. Current conversion rate if applicable: [%]. Goal: [growth/revenue/profitability].",
+    related:["paywall-upgrade-cro","page-cro","revops","churn-prevention"]
+  },
+  {
+    id:"site-architecture", name:"Site Architecture", icon:"🗺️", cat:"ops", color:"#c9987e",
+    tagline:"Plan your website's page structure, navigation, and URL hierarchy",
+    description:"Plans page hierarchies, navigation patterns, URL structures, and internal linking for new or restructured websites. Site type templates: SaaS marketing site, content/blog, e-commerce, documentation, hybrid SaaS+content, and small business. Rules: balance user intuition with SEO crawlability, use subfolders (not subdomains) for content sections, design breadcrumbs for both UX and structured data. Output: visual sitemap, URL pattern guide, and navigation component spec.",
+    useWhen:["Building a new website and planning all the pages needed","Site navigation confuses users who can't find what they need","Restructuring an existing site without losing SEO rankings","Deciding what pages a SaaS marketing site actually needs","Planning URL structure for a blog, resource section, or documentation"],
+    prompt:"Plan the site architecture for [product/brand]. Site type: [SaaS/blog/e-commerce/docs]. Primary audience: [who]. Top 3 goals for the site: [goals]. New site or restructuring: [answer]. If restructuring: must-preserve URLs: [list if any].",
+    related:["seo-audit","content-strategy","copywriting","programmatic-seo"]
+  },
+  {
+    id:"competitor-alternatives", name:"Competitor Alternatives", icon:"⚔️", cat:"ops", color:"#c9987e",
+    tagline:"Create comparison pages that rank and convert evaluation-stage buyers",
+    description:"Creates four formats of competitive content: (1) singular alternative — '[Your Product] as a [Competitor] alternative', (2) plural alternatives — 'Best [Competitor] alternatives in [year]', (3) direct comparison — '[Your Product] vs [Competitor]', (4) category comparison — '[Comp A] vs [Comp B] (and the alternative worth considering)'. Principle: honesty builds trust — acknowledge competitor strengths. Covers feature tables, use-case fit guidance, and SEO structure for evaluation-intent queries.",
+    useWhen:["People are evaluating you against a specific competitor before buying","Want to rank for '[Competitor] alternative' search queries","Sales needs battle cards for head-to-head competitive deals","Entering a market with established incumbents","Repositioning against a category leader"],
+    prompt:"Create a [format: vs page/alternative page/comparison article] for [your product] vs [competitor]. Our key differentiator: [what]. We're best for [ICP]. They're better for [different use case or persona]. Tone: [direct/balanced/confident].",
+    related:["copywriting","seo-audit","sales-enablement"]
+  },
+  {
+    id:"marketing-psychology", name:"Marketing Psychology", icon:"🧠", cat:"ops", color:"#c9987e",
+    tagline:"Apply behavioural science and mental models to every marketing decision",
+    description:"Applies 20+ psychological principles to marketing: First Principles, Jobs-to-be-Done, Inversion (what would guarantee failure?), Pareto 80/20, Loss Aversion, Social Proof, Scarcity & Urgency, Anchoring, Reciprocity, Commitment & Consistency, Cognitive Load Reduction, Confirmation Bias, Framing Effects, Choice Architecture, and Peak-End Rule. For each: explains the psychology, provides specific marketing applications, and suggests ethical implementation.",
+    useWhen:["Copy is factually correct but still not converting","Want to understand why buyers behave unexpectedly","Designing a pricing page, paywall, or checkout flow","Need to strengthen CTAs using proven psychological principles","Teaching yourself or a team how marketing decision-making really works"],
+    prompt:"Apply marketing psychology principles to improve [specific asset: pricing page/CTA/email subject lines/checkout flow/landing page]. Current approach: [description]. It's underperforming — hypothesis for why: [your guess].",
+    related:["copywriting","page-cro","pricing-strategy","ad-creative"]
+  }
+];
+
+// ── HELPERS ──
+function catColor(cat) {
+  return {foundation:'#e8c97e',copy:'#c97e9a',seo:'#6ec9c0',cro:'#8ec97e',growth:'#7ea8c9',ops:'#c9987e'}[cat]||'#888';
+}
+function catLabel(cat) {
+  return {foundation:'⚡ Start Here',copy:'✍️ Copy',seo:'🔍 SEO',cro:'📈 CRO',growth:'🚀 Growth',ops:'⚙️ Ops'}[cat]||cat;
+}
+const catNames = {
+  foundation:'Start Here — Do This First on Every Project',
+  copy:'Copy & Content',
+  seo:'Search Engine Optimisation',
+  cro:'Conversion Rate Optimisation',
+  growth:'Growth & Acquisition',
+  ops:'Operations & Infrastructure'
+};
+
+// ── RENDER ──
+function render() {
+  const container = document.getElementById('skillsContainer');
+  container.innerHTML = '';
+  const cats = currentFilter==='all' ? ['foundation','copy','seo','cro','growth','ops'] : [currentFilter];
+
+  cats.forEach(cat => {
+    const catSkills = skills.filter(s => {
+      const matchCat = s.cat===cat;
+      const q = currentSearch;
+      const matchSearch = !q ||
+        s.name.toLowerCase().includes(q) ||
+        s.tagline.toLowerCase().includes(q) ||
+        s.description.toLowerCase().includes(q) ||
+        (s.useWhen||[]).some(u=>u.toLowerCase().includes(q));
+      return matchCat && matchSearch;
+    });
+    if (!catSkills.length) return;
+
+    const wrap = document.createElement('div');
+    wrap.innerHTML = `
+      <div class="section-header">
+        <span class="section-title">${catNames[cat]}</span>
+        <div class="section-line"></div>
+        <span style="font-size:11px;color:var(--muted);white-space:nowrap">${catSkills.length} skill${catSkills.length!==1?'s':''}</span>
+      </div>`;
+
+    const grid = document.createElement('div');
+    grid.className = 'skill-grid';
+
+    catSkills.forEach(skill => {
+      const c = skill.color;
+      const isExp = explored.has(skill.id);
+      const card = document.createElement('div');
+      card.className = `skill-card${isExp?' explored':''}`;
+      card.id = `card-${skill.id}`;
+      card.style.setProperty('--c', c);
+      card.innerHTML = `
+        <div class="card-top">
+          <div class="card-icon">${skill.icon}</div>
+          <div class="card-info">
+            <div class="card-name">${skill.name}</div>
+            <div class="card-tagline">${skill.tagline}</div>
+          </div>
+          <div class="card-badge" style="color:${c};border-color:${c};background:${c}18">${catLabel(skill.cat)}</div>
+        </div>
+        <div class="card-detail">
+          <div class="detail-grid">
+            <div style="grid-column:1/-1">
+              <div class="detail-label">What this skill does</div>
+              <div class="detail-text">${skill.description}</div>
+            </div>
+            <div>
+              <div class="detail-label">Use when</div>
+              <div class="tag-row">${(skill.useWhen||[]).map(u=>`<span class="tag">${u}</span>`).join('')}</div>
+            </div>
+            <div>
+              <div class="detail-label">Related skills</div>
+              <div class="related-chips">${(skill.related||[]).map(r=>`<button class="related-chip" style="color:${c};border-color:${c};background:${c}12" onclick="jumpTo('${r}',event)">${r}</button>`).join('')}</div>
+            </div>
+            <div style="grid-column:1/-1">
+              <div class="detail-label">Starter prompt — click text to select all, or use button</div>
+              <div class="prompt-box" id="prompt-${skill.id}">${skill.prompt}</div>
+              <button class="copy-btn" onclick="copyPrompt('${skill.id}',this)">
+                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                Copy prompt
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="card-bottom">
+          <span class="card-hint">${isExp?'✓ Explored':'Click to expand'}</span>
+          <span class="card-arrow">▾</span>
+        </div>`;
+      card.addEventListener('click', e => {
+        if (e.target.closest('.copy-btn')||e.target.closest('.related-chip')) return;
+        toggleCard(skill.id, card);
+      });
+      grid.appendChild(card);
+    });
+
+    wrap.appendChild(grid);
+    container.appendChild(wrap);
+  });
+
+  if (!container.children.length) {
+    container.innerHTML = '<div class="empty-state">No skills match your search. Try a different term.</div>';
+  }
+}
+
+function toggleCard(id, card) {
+  const wasOpen = card.classList.contains('open');
+  document.querySelectorAll('.skill-card.open').forEach(c=>c.classList.remove('open'));
+  if (!wasOpen) {
+    card.classList.add('open');
+    explored.add(id);
+    saveExplored(explored);
+    updateProgress();
+    setTimeout(()=>card.scrollIntoView({behavior:'smooth',block:'nearest'}),50);
+  }
+}
+
+function jumpTo(id, e) {
+  e.stopPropagation();
+  currentFilter='all';
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+  document.querySelector('.nav-btn[onclick="setFilter(\'all\',this)"]').classList.add('active');
+  render();
+  setTimeout(()=>{
+    const card = document.getElementById(`card-${id}`);
+    if (card) { card.scrollIntoView({behavior:'smooth',block:'center'}); toggleCard(id,card); }
+  },80);
+}
+
+function copyPrompt(id, btn) {
+  const el = document.getElementById(`prompt-${id}`);
+  if (!el) return;
+  navigator.clipboard.writeText(el.textContent).then(()=>{
+    btn.textContent='✓ Copied!';
+    setTimeout(()=>{ btn.innerHTML=`<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copy prompt`; },1500);
+  }).catch(()=>{ el.select && el.select(); });
+}
+
+function updateProgress() {
+  const n = explored.size;
+  document.getElementById('progressText').textContent=`${n}/28`;
+  document.getElementById('pipFill').style.width=`${(n/28)*100}%`;
+  document.getElementById('exploredStat').textContent=n;
+  explored.forEach(id=>{
+    const hint = document.querySelector(`#card-${id} .card-hint`);
+    if (hint && hint.textContent!=='✓ Explored') hint.textContent='✓ Explored';
+  });
+}
+
+function setFilter(cat, btn) {
+  currentFilter=cat;
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  render();
+}
+
+function resetProgress() {
+  if (!confirm('Reset your explored progress? This cannot be undone.')) return;
+  explored.clear();
+  saveExplored(explored);
+  updateProgress();
+  document.querySelectorAll('.skill-card.explored').forEach(c=>c.classList.remove('explored'));
+  document.querySelectorAll('.card-hint').forEach(h=>{ if(h.textContent==='✓ Explored') h.textContent='Click to expand'; });
+}
+
+document.getElementById('searchInput').addEventListener('input', e=>{
+  currentSearch=e.target.value.toLowerCase().trim();
+  render();
+});
+
+// ── INIT ──
+(function init() {
+  const uid = getUserId();
+  document.getElementById('userIdBadge').textContent = uid;
+  render();
+  updateProgress();
+})();
+</script>
+</body>
+</html>
